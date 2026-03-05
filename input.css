@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0f0f0f;
+  --color-secondary: #242323;
+  --color-accents: #00df50;
+
+  --font-contentFont: "Ubuntu Mono", monospace;
+  --font-headerFont: "Monda", sans-serif;
+}
+
+@layer components {
+  .social-badge {
+    @apply bg-secondary rounded-full w-fit p-3 hover:bg-accents;
+  }
+  .nav-badge {
+    @apply text-accents bg-secondary rounded-full px-2 py-1 items-center w-fit justify-center my-5;
+  }
+  .skill-badge {
+    @apply bg-secondary rounded-full text-white w-fit text-xs px-3 py-0.5 align-middle text-center cursor-pointer border-2 border-transparent hover:border-white;
+  }
+}
+
+@layer base {
+  h1 {
+    @apply text-2xl sm:text-3xl font-bold font-headerFont;
+  }
+  h3 {
+    @apply text-xl sm:text-2xl font-bold font-headerFont;
+  }
+  p {
+    @apply text-sm font-light font-contentFont;
+  }
+}
