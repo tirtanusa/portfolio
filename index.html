@@ -1,458 +1,425 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Monda:wght@400..700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
-      rel="stylesheet"
-    />
-    <title>Tirtanusa Kurnia - Portfolio</title>
-    <link rel="stylesheet" href="./output.css" />
-    <link rel="stylesheet" href="./input.css" />
-  </head>
-  <body class="bg-primary my-8 flex flex-col sm:flex-row justify-between">
-    <div
-      class="md:sticky self-start md:top-8 relative w-full md:max-w-[50vh] md:ml-10 bg-primary flex flex-col justify-between rounded-4xl p-5 h-[calc(100vh-60px)] border-secondary border-8"
-    >
-      <!-- Socials -->
-      <div class="flex flex-col gap-4 items-end">
-        <a
-          href="https://www.linkedin.com/in/tirtanusakurnia/"
-          target="_blank"
-          class="social-badge"
-        >
-          <i data-lucide="linkedin" color="white"></i>
-        </a>
-        <a
-          href="https://www.instagram.com/_tirtanusa_/"
-          class="social-badge"
-          target="_blank"
-        >
-          <i data-lucide="instagram" color="white"></i>
-        </a>
-        <a
-          href="https://github.com/tirtanusa/"
-          class="social-badge"
-          target="_blank"
-        >
-          <i data-lucide="github" color="white"></i>
-        </a>
-      </div>
-      <!-- Socials -->
-      <!-- Available work -->
-      <div>
-        <div
-          class="flex flex-col bg-secondary w-fit items-center p-1 rounded-br-xl rounded-tr-xl gap-2 -mx-5"
-        >
-          <p class="text-white [writing-mode:vertical-lr] left-0 pt-2">
-            Available for work
-          </p>
-          <div class="rounded-full bg-green-400 w-2 h-2 mb-2">
-            <div
-              class="rounded-full bg-green-400 w-2 h-2 mb-2 animate-ping"
-            ></div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Available work -->
-      <div
-        class="absolute bottom-40 left-1/2 -translate-x-1/2 z-10 sm:bottom-44 md:bottom-52"
-      >
-        <img
-          id="tilt-photo"
-          src="/media/LEGO-IFY.png"
-          class="max-w-72 md:max-w-102 object-cover rounded-2xl shadow-lg"
-        />
-        />
-      </div>
-      <!-- Hero -->
-      <div class="bottom-0 z-20">
-        <h1 class="text-3xl font-bold text-white mb-5">
-          Hi, I'm <span id="header"></span>
-        </h1>
-        <div class="border border-secondary w-3/4 mx-auto"></div>
-        <div class="flex mt-5 justify-between">
-          <a
-            href="TIRTANUSA KURNIA ADHI PERDANA-CV REVISED.pdf"
-            download="CV-Tirtanusa.pdf"
-            class="group flex items-center bg-accents px-3 sm:px-4 rounded-full gap-2 hover:border-white border-2 border-transparent"
-            id="downCV"
-          >
-            <i
-              data-lucide="file-down"
-              color="black"
-              class="w-4.5 group-hover:text-white"
-            ></i>
-            <p class="text-black text-sm group-hover:text-white">Download CV</p>
-          </a>
-          <button
-            class="bg-accents flex items-center px-3 py-2 rounded-full group hover:border-white border-2 border-transparent duration-400 translate-x-33 md:translate-x-53"
-            id="more"
-            onclick="showMenu()"
-          >
-            <i
-              data-lucide="menu"
-              color="black"
-              class="w-4.5 group-hover:text-white"
-              id="arrow-right"
-            ></i>
-          </button>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Monda:wght@400..700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    rel="stylesheet" />
+  <title>Tirtanusa Kurnia - Portfolio</title>
+  <link rel="stylesheet" href="./output.css" />
+  <link rel="stylesheet" href="./input.css" />
+</head>
 
-          <div
-            class="bg-secondary flex items-center rounded-full gap-7 px-3 py-2 invisible -ml-25 md:ml-0"
-            id="menu"
-          >
-            <label class="cursor-pointer">
-              <input
-                type="radio"
-                name="menu"
-                class="peer hidden"
-                checked
-                onclick="scrollToSection('home')"
-              />
-              <i
-                data-lucide="house"
-                class="w-5 text-gray-500 peer-checked:text-accents hover:text-accents transition"
-              >
-              </i>
-            </label>
-
-            <label class="cursor-pointer">
-              <input
-                type="radio"
-                name="menu"
-                class="peer hidden"
-                onclick="scrollToSection('education')"
-              />
-              <i
-                data-lucide="graduation-cap"
-                class="w-5 text-gray-500 peer-checked:text-accents hover:text-accents transition"
-              >
-              </i>
-            </label>
-
-            <label class="cursor-pointer">
-              <input
-                type="radio"
-                name="menu"
-                class="peer hidden"
-                onclick="scrollToSection('skills')"
-              />
-              <i
-                data-lucide="cpu"
-                class="w-5 text-gray-500 peer-checked:text-accents hover:text-accents transition"
-              >
-              </i>
-            </label>
-
-            <label class="cursor-pointer">
-              <input
-                type="radio"
-                name="menu"
-                class="peer hidden"
-                onclick="scrollToSection('projects')"
-              />
-              <i
-                data-lucide="folder"
-                class="w-5 text-gray-500 peer-checked:text-accents hover:text-accents transition"
-              >
-              </i>
-            </label>
-            <label class="cursor-pointer">
-              <input
-                type="radio"
-                name="menu"
-                class="peer hidden"
-                onclick="scrollToSection('experience')"
-              />
-              <i
-                data-lucide="history"
-                class="w-5 text-gray-500 peer-checked:text-accents hover:text-accents transition"
-              >
-              </i>
-            </label>
-          </div>
-        </div>
-      </div>
-      <!-- Hero -->
+<body class="bg-primary my-8 flex flex-col sm:flex-row justify-between">
+  <div
+    class="md:sticky self-start md:top-8 relative w-full md:max-w-[50vh] md:ml-10 bg-primary flex flex-col justify-between rounded-4xl p-5 h-[calc(100vh-60px)] border-secondary border-8">
+    <!-- Socials -->
+    <div class="flex flex-col gap-4 items-end">
+      <a href="https://www.linkedin.com/in/tirtanusakurnia/" target="_blank" class="social-badge">
+        <i data-lucide="linkedin" color="white"></i>
+      </a>
+      <a href="https://www.instagram.com/_tirtanusa_/" class="social-badge" target="_blank">
+        <i data-lucide="instagram" color="white"></i>
+      </a>
+      <a href="https://github.com/tirtanusa/" class="social-badge" target="_blank">
+        <i data-lucide="github" color="white"></i>
+      </a>
     </div>
-    <div class="lg:w-1/2 mx-auto px-5 md:px-0">
-      <div
-        class="grid grid-cols-[auto_1fr] items-center px-3 py-1 rounded-xl my-5 md:my-0"
-        id="home"
-      >
-        <div class="row-span-2 mr-3">
-          <img src="/media/profile-pic.JPG" alt="" class="w-10 rounded-full" />
+    <!-- Socials -->
+    <!-- Available work -->
+    <div>
+      <div class="flex flex-col bg-secondary w-fit items-center p-1 rounded-br-xl rounded-tr-xl gap-2 -mx-5">
+        <p class="text-white [writing-mode:vertical-lr] left-0 pt-2">
+          Available for work
+        </p>
+        <div class="rounded-full bg-green-400 w-2 h-2 mb-2">
+          <div class="rounded-full bg-green-400 w-2 h-2 mb-2 animate-ping"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Available work -->
+    <div class="absolute bottom-40 left-1/2 -translate-x-1/2 z-10 sm:bottom-44 md:bottom-52">
+      <img id="tilt-photo" src="/media/LEGO-IFY.png" class="max-w-72 md:max-w-102 object-cover rounded-2xl shadow-lg" />
+    </div>
+    <!-- Hero -->
+    <div class="bottom-0 z-20">
+      <h1 class="text-3xl font-bold text-white mb-5">
+        Hi, I'm <span id="header"></span>
+      </h1>
+      <div class="border border-secondary w-3/4 mx-auto"></div>
+      <div class="flex mt-5 justify-between">
+        <a href="TIRTANUSA KURNIA ADHI PERDANA-CV REVISED.pdf" download="CV-Tirtanusa.pdf"
+          class="group flex items-center bg-accents px-3 sm:px-4 py-2 rounded-full gap-2 hover:border-white border-2 border-transparent transition-all duration-300"
+          id="downCV">
+          <i data-lucide="file-down" color="black" class="w-4.5 group-hover:text-white"></i>
+          <p class="text-black text-sm group-hover:text-white">Download CV</p>
+        </a>
+
+        <div
+          class="bg-secondary flex items-center rounded-full gap-4 sm:gap-7 px-3 py-2 hidden transition-all duration-300"
+          id="menu">
+          <label class="cursor-pointer">
+            <input type="radio" name="menu" class="peer hidden" checked onclick="scrollToSection('home')" />
+            <i data-lucide="house" class="w-5 text-gray-500 peer-checked:text-accents hover:text-accents transition">
+            </i>
+          </label>
+
+          <label class="cursor-pointer">
+            <input type="radio" name="menu" class="peer hidden" onclick="scrollToSection('education')" />
+            <i data-lucide="graduation-cap"
+              class="w-5 text-gray-500 peer-checked:text-accents hover:text-accents transition">
+            </i>
+          </label>
+
+          <label class="cursor-pointer">
+            <input type="radio" name="menu" class="peer hidden" onclick="scrollToSection('skills')" />
+            <i data-lucide="cpu" class="w-5 text-gray-500 peer-checked:text-accents hover:text-accents transition">
+            </i>
+          </label>
+
+          <label class="cursor-pointer">
+            <input type="radio" name="menu" class="peer hidden" onclick="scrollToSection('projects')" />
+            <i data-lucide="folder" class="w-5 text-gray-500 peer-checked:text-accents hover:text-accents transition">
+            </i>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="menu" class="peer hidden" onclick="scrollToSection('experience')" />
+            <i data-lucide="history" class="w-5 text-gray-500 peer-checked:text-accents hover:text-accents transition">
+            </i>
+          </label>
         </div>
 
-        <h1 class="text-white">Tirtanusa Kurnia AP</h1>
-        <p class="text-white">Full-Stack Web Developer</p>
+        <button
+          class="bg-accents flex items-center px-3 py-2 rounded-full group hover:border-white border-2 border-transparent duration-400"
+          id="more" onclick="showMenu()">
+          <i data-lucide="menu" color="black" class="w-4.5 group-hover:text-white" id="arrow-right"></i>
+        </button>
       </div>
-      <p class="text-white sm:mx-3 sm:my-3">
-        I'm a Full Stack Web Developer. I always eager to learn new technologies
-        and growing my career. I'am very interested in the opportunity to grow
-        more with professionals in this field.
+    </div>
+    <!-- Hero -->
+  </div>
+  <div class="lg:w-1/2 mx-auto px-5 md:px-0">
+    <div class="grid grid-cols-[auto_1fr] items-center px-3 py-1 rounded-xl my-5 md:my-0" id="home">
+      <div class="row-span-2 mr-3">
+        <img src="/media/profile-pic.JPG" alt="" class="w-10 rounded-full" />
+      </div>
+
+      <h1 class="text-white">Tirtanusa Kurnia AP</h1>
+      <p class="text-white">Full-Stack Web Developer</p>
+    </div>
+    <p class="text-white sm:mx-3 sm:my-3">
+      I'm a Full Stack Web Developer. I always eager to learn new technologies
+      and growing my career. I'am very interested in the opportunity to grow
+      more with professionals in this field.
+    </p>
+    <div class="flex nav-badge gap-2" id="education">
+      <i data-lucide="graduation-cap" class="w-4"></i>
+      <p>Education</p>
+    </div>
+    <div class="sm:mt-4 py-5 border-y border-secondary">
+      <div class="flex justify-between mx-1 sm:mx-3">
+        <h3 class="text-white">Universitas Ahmad Dahlan</h3>
+        <h3 class="text-white">2021 - 2025</h3>
+      </div>
+      <p class="text-md text-white mx-1 sm:mx-3">S1 Informatika</p>
+    </div>
+    <div class="py-5 border-b border-secondary">
+      <div class="flex justify-between mx-1 sm:mx-3">
+        <h3 class="text-white">Bangkit led by Google, GoTo, & Traveloka</h3>
+        <h3 class="text-white">Feb 2024 - Jul 2024</h3>
+      </div>
+      <p class="text-md text-white mx-1 sm:mx-3">
+        Machine Learning Path | Batch 1 2024
       </p>
-      <div class="flex nav-badge gap-2" id="education">
-        <i data-lucide="graduation-cap" class="w-4"></i>
-        <p>Education</p>
+    </div>
+    <div class="sm:mb-5 py-5 border-b border-secondary">
+      <div class="flex justify-between mx-1 sm:mx-3">
+        <h3 class="text-white">Dibimbing.id</h3>
+        <h3 class="text-white">Dec 2024 - Present</h3>
       </div>
-      <div class="sm:mt-4 py-5 border-y border-secondary">
-        <div class="flex justify-between mx-1 sm:mx-3">
-          <h3 class="text-white">Universitas Ahmad Dahlan</h3>
-          <h3 class="text-white">2021 - 2025</h3>
-        </div>
-        <p class="text-md text-white mx-1 sm:mx-3">S1 Informatika</p>
-      </div>
-      <div class="py-5 border-b border-secondary">
-        <div class="flex justify-between mx-1 sm:mx-3">
-          <h3 class="text-white">Bangkit led by Google, GoTo, & Traveloka</h3>
-          <h3 class="text-white">Feb 2024 - Jul 2024</h3>
-        </div>
-        <p class="text-md text-white mx-1 sm:mx-3">
-          Machine Learning Path | Batch 1 2024
-        </p>
-      </div>
-      <div class="sm:mb-5 py-5 border-b border-secondary">
-        <div class="flex justify-between mx-1 sm:mx-3">
-          <h3 class="text-white">Dibimbing.id</h3>
-          <h3 class="text-white">Dec 2024 - Present</h3>
-        </div>
-        <p class="text-md text-white mx-1 sm:mx-3">
-          Fullstack Web Development | Batch 2
-        </p>
-      </div>
-      <div class="flex nav-badge gap-2" id="skills">
-        <i data-lucide="cpu" class="w-4"></i>
-        <p>Skills</p>
-      </div>
-      <div class="sm:my-5 grid sm:grid-cols-3 gap-3">
-        <div class="border border-secondary py-2 px-4 rounded-md">
-          <p class="text-white font-bold text-xl pb-3">Front-End Development</p>
-          <div class="flex flex-wrap gap-2">
-            <div class="skill-badge">Javascript</div>
-            <div class="skill-badge">CSS3</div>
-            <div class="skill-badge">HTML5</div>
-            <div class="skill-badge">Tailwind</div>
-          </div>
-        </div>
-        <div class="border border-secondary py-2 px-4 rounded-md">
-          <p class="text-white font-bold text-xl pb-3">Back-End Development</p>
-          <div class="flex flex-wrap gap-2">
-            <div class="skill-badge">PHP</div>
-            <div class="skill-badge">MySQL</div>
-            <div class="skill-badge">MongoDB</div>
-          </div>
-        </div>
-        <div class="border border-secondary py-2 px-4 rounded-md">
-          <p class="text-white font-bold text-xl pb-3">Programming Language</p>
-          <div class="flex flex-wrap gap-2">
-            <div class="skill-badge">PHP</div>
-            <div class="skill-badge">C++</div>
-            <div class="skill-badge">Javascript</div>
-            <div class="skill-badge">Python</div>
-            <div class="skill-badge">Java</div>
-          </div>
-        </div>
-        <div class="border border-secondary py-2 px-4 rounded-md">
-          <p class="text-white font-bold text-xl pb-3">AI</p>
-          <div class="flex flex-wrap gap-2">
-            <div class="skill-badge">Hugging Face</div>
-            <div class="skill-badge">Tensorflow</div>
-            <div class="skill-badge">Pandas</div>
-            <div class="skill-badge">Seaborn</div>
-            <div class="skill-badge">Python</div>
-            <div class="skill-badge">Pytorch</div>
-          </div>
+      <p class="text-md text-white mx-1 sm:mx-3">
+        Fullstack Web Development | Batch 2
+      </p>
+    </div>
+    <div class="flex nav-badge gap-2" id="skills">
+      <i data-lucide="cpu" class="w-4"></i>
+      <p>Skills</p>
+    </div>
+    <div class="sm:my-5 grid sm:grid-cols-3 gap-3">
+      <div class="border border-secondary py-2 px-4 rounded-md">
+        <p class="text-white font-bold text-xl pb-3">Front-End Development</p>
+        <div class="flex flex-wrap gap-2">
+          <div class="skill-badge">Javascript</div>
+          <div class="skill-badge">CSS3</div>
+          <div class="skill-badge">HTML5</div>
+          <div class="skill-badge">Tailwind</div>
         </div>
       </div>
-      <div class="flex nav-badge gap-2">
-        <i data-lucide="folder" class="w-4" id="projects"></i>
-        <p>Project</p>
+      <div class="border border-secondary py-2 px-4 rounded-md">
+        <p class="text-white font-bold text-xl pb-3">Back-End Development</p>
+        <div class="flex flex-wrap gap-2">
+          <div class="skill-badge">PHP</div>
+          <div class="skill-badge">MySQL</div>
+          <div class="skill-badge">MongoDB</div>
+        </div>
       </div>
-      <div class="sm:my-5 grid sm:grid-cols-3 grid-cols-1 gap-5">
-        <div
-          class="border border-secondary rounded-xl items-center flex flex-col overflow-hidden"
-        >
-          <div class="h-48 w-full">
-            <img
-              src="/media/no-image.jpg"
-              alt=""
-              class="w-full h-full object-cover object-top"
-            />
-          </div>
+      <div class="border border-secondary py-2 px-4 rounded-md">
+        <p class="text-white font-bold text-xl pb-3">Programming Language</p>
+        <div class="flex flex-wrap gap-2">
+          <div class="skill-badge">PHP</div>
+          <div class="skill-badge">C++</div>
+          <div class="skill-badge">Javascript</div>
+          <div class="skill-badge">Python</div>
+          <div class="skill-badge">Java</div>
+        </div>
+      </div>
+      <div class="border border-secondary py-2 px-4 rounded-md">
+        <p class="text-white font-bold text-xl pb-3">AI</p>
+        <div class="flex flex-wrap gap-2">
+          <div class="skill-badge">Hugging Face</div>
+          <div class="skill-badge">Tensorflow</div>
+          <div class="skill-badge">Pandas</div>
+          <div class="skill-badge">Seaborn</div>
+          <div class="skill-badge">Python</div>
+          <div class="skill-badge">Pytorch</div>
+        </div>
+      </div>
+    </div>
+    <div class="flex nav-badge gap-2">
+      <i data-lucide="folder" class="w-4" id="projects"></i>
+      <p>Project</p>
+    </div>
+    <div class="sm:my-5 grid sm:grid-cols-3 grid-cols-1 gap-5">
+      <div class="border border-secondary rounded-xl items-center flex flex-col overflow-hidden">
+        <div class="h-48 w-full">
+          <img src="/media/no-image.jpg" alt="" class="w-full h-full object-cover object-top" />
+        </div>
 
-          <div class="p-3">
-            <h3 class="text-white">Project Overwatch</h3>
-          </div>
-        </div>
-        <div
-          class="border border-secondary rounded-xl items-center flex flex-col overflow-hidden"
-        >
-          <div class="h-48 w-full">
-            <img
-              src="/media/no-image.jpg"
-              alt=""
-              class="w-full h-full object-cover object-top"
-            />
-          </div>
-
-          <div class="p-3">
-            <h3 class="text-white">LMS</h3>
-          </div>
-        </div>
-        <div
-          class="border border-secondary rounded-xl items-center flex flex-col overflow-hidden"
-        >
-          <div class="h-48 w-full">
-            <img
-              src="/media/no-image.jpg"
-              alt=""
-              class="w-full h-full object-cover object-top"
-            />
-          </div>
-
-          <div class="p-3">
-            <h3 class="text-white">Spellchecker</h3>
-          </div>
-        </div>
-        <div
-          class="border border-secondary rounded-xl items-center flex flex-col overflow-hidden"
-        >
-          <div class="h-48 w-full">
-            <img
-              src="/media/no-image.jpg"
-              alt=""
-              class="w-full h-full object-cover object-top"
-            />
-          </div>
-
-          <div class="p-3">
-            <h3 class="text-white">IndoT5 Minang-Indo</h3>
-          </div>
+        <div class="p-3">
+          <h3 class="text-white">Project Overwatch</h3>
         </div>
       </div>
-      <div class="flex nav-badge gap-2">
-        <i data-lucide="history" class="w-4" id="experience"></i>
-        <p>Experience</p>
+      <div class="border border-secondary rounded-xl items-center flex flex-col overflow-hidden">
+        <div class="h-48 w-full">
+          <img src="/media/LMS app.png" alt="" class="w-full h-full object-cover object-top" />
+        </div>
+
+        <div class="p-3">
+          <h3 class="text-white">LMS</h3>
+        </div>
       </div>
-      <div class="relative flex">
-        <div class="absolute bg-accents w-3 h-3 rounded-full -ml-1"></div>
-        <div class="border-l-3 border-accents pl-5 w-full">
-          <div class="border border-secondary rounded-md md:px-5 md:py-3">
-            <div class="flex justify-between">
-              <div>
-                <h3 class="text-white">Informatics Lab Assistant</h3>
-                <p class="text-white flex-1/3">@ Universitas Ahmad Dahlan</p>
-              </div>
-              <h3 class="text-white">2022 - 2024</h3>
+      <div class="border border-secondary rounded-xl items-center flex flex-col overflow-hidden">
+        <div class="h-48 w-full">
+          <img src="/media/SPEML POC.png" alt="" class="w-full h-full object-cover object-top" />
+        </div>
+
+        <div class="p-3">
+          <h3 class="text-white">SPEML POC</h3>
+        </div>
+      </div>
+      <div class="border border-secondary rounded-xl items-center flex flex-col overflow-hidden">
+        <div class="h-48 w-full">
+          <img src="/media/no-image.jpg" alt="" class="w-full h-full object-cover object-top" />
+        </div>
+
+        <div class="p-3">
+          <h3 class="text-white">IndoT5 Minang-Indo</h3>
+        </div>
+      </div>
+      <div class="border border-secondary rounded-xl items-center flex flex-col overflow-hidden">
+        <div class="h-48 w-full">
+          <img src="/media/Barber booking system app.png" alt="" class="w-full h-full object-cover object-top" />
+        </div>
+
+        <div class="p-3">
+          <h3 class="text-white">Barber.ID</h3>
+        </div>
+      </div>
+      <div class="border border-secondary rounded-xl items-center flex flex-col overflow-hidden">
+        <div class="h-48 w-full">
+          <img src="/media/Simple Wallet App.png" alt="" class="w-full h-full object-cover object-top" />
+        </div>
+
+        <div class="p-3">
+          <h3 class="text-white">Simple Wallet App</h3>
+        </div>
+      </div>
+    </div>
+    <div class="flex nav-badge gap-2">
+      <i data-lucide="history" class="w-4" id="experience"></i>
+      <p>Experience</p>
+    </div>
+    <!-- Dibimbing.id Bootcamp -->
+    <!-- <div class="relative flex gap-2">
+      <div class="absolute bg-accents w-3 h-3 rounded-full -ml-[7px] mt-6"></div>
+      <div class="border-l-3 border-accents pl-5 pb-12 w-full">
+        <div class="border border-secondary rounded-md p-4 md:px-5 md:py-3">
+          <div class="flex justify-between flex-wrap gap-2">
+            <div>
+              <h3 class="text-white">Full-Stack Web Development</h3>
+              <p class="text-white">@ Dibimbing.id</p>
             </div>
-            <div class="border-t-2 border-secondary mx-auto md:my-4"></div>
-            <div class="flex flex-col gap-2">
-              <p class="text-white">
-                Asisten 5 Praktikum : PBO , Struktur Data, Keamanan Komputer,
-                Forensik Digital, dan Pemrograman Mobile
-              </p>
-              <p class="text-white">
-                Membimbing lebih dari 100 mahasiswa melalui praktikum selama 4
-                semester
-              </p>
-              <p class="text-white">
-                Berkontribusi dalam penyusunan modul untuk praktikum mata kuliah
-                NLP
-              </p>
+            <h3 class="text-white">Des 2025 - Juli 2026</h3>
+          </div>
+          <div class="border-t-2 border-secondary mx-auto my-3 md:my-4"></div>
+          <div class="flex flex-col gap-2">
+            <p class="text-white">
+              • Mengembangkan keahlian dalam Full-Stack Web Development (HTML, CSS, JavaScript, React, Node.js, Express,
+              dan database SQL/NoSQL).
+            </p>
+            <p class="text-white">
+              • Membangun berbagai proyek aplikasi web interaktif, responsif, dan terintegrasi dengan RESTful API.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- Bangkit Academy -->
+    <!-- <div class="relative flex">
+      <div class="absolute bg-accents w-3 h-3 rounded-full -ml-[7px] mt-6"></div>
+      <div class="border-l-3 border-accents pl-5 pb-12 w-full">
+        <div class="border border-secondary rounded-md p-4 md:px-5 md:py-3">
+          <div class="flex justify-between flex-wrap gap-2">
+            <div>
+              <h3 class="text-white">Machine Learning Cohort</h3>
+              <p class="text-white">@ Bangkit Academy led by Google, GoTo, & Traveloka</p>
             </div>
+            <h3 class="text-white">Feb 2024 - Jul 2024</h3>
+          </div>
+          <div class="border-t-2 border-secondary mx-auto my-3 md:my-4"></div>
+          <div class="flex flex-col gap-2">
+            <p class="text-white">
+              • Mempelajari konsep Machine Learning, Deep Learning menggunakan TensorFlow, analisis data, dan deployment
+              model ke production.
+            </p>
+            <p class="text-white">
+              • Berkolaborasi dalam tim lintas disiplin untuk merancang, membangun, dan mendeploy model machine learning
+              sebagai solusi capstone project.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+    <!-- Asisten Lab -->
+    <div class="relative flex">
+      <div class="absolute bg-accents w-3 h-3 rounded-full -ml-[7px] mt-6"></div>
+      <div class="border-l-3 border-accents pl-5 pb-6 w-full">
+        <div class="border border-secondary rounded-md p-4 md:px-5 md:py-3">
+          <div class="flex justify-between flex-wrap gap-2">
+            <div>
+              <h3 class="text-white">Asisten Laboratorium</h3>
+              <p class="text-white">@ Laboratorium Universitas Ahmad Dahlan</p>
+            </div>
+            <div class="text-right">
+              <h3 class="text-white">Jan 2022 - Des 2024</h3>
+              <p class="text-gray-400 text-xs">Yogyakarta, Indonesia</p>
+            </div>
+          </div>
+          <div class="border-t-2 border-secondary mx-auto my-3 md:my-4"></div>
+          <div class="flex flex-col gap-2">
+            <p class="text-white">
+              • Memimpin praktikum secara mandiri (tanpa supervisi dosen) untuk 3–4 kelas per semester dengan 60–120
+              mahasiswa per slot, mencakup 5 mata kuliah selama 4 semester.
+            </p>
+            <p class="text-white">
+              • Menyusun 2 modul praktikum NLP (14 halaman) yang digunakan oleh seluruh mahasiswa UAD yang mengambil
+              mata kuliah NLP — mencakup implementasi LLM sebagai translator Bahasa Minang–Indonesia dan evaluasi
+              performa LLM.
+            </p>
+            <p class="text-white">
+              • Membimbing total 100+ mahasiswa lintas angkatan selama 4 semester aktif.
+            </p>
           </div>
         </div>
       </div>
     </div>
+  </div>
 
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <script></script>
-    <script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script></script>
+  <script>
+    lucide.createIcons();
+  </script>
+  <script>
+    const speed = 20;
+    const words = [
+      "Tirtanusa",
+      "a Developer",
+      "an Engineer",
+      "an Enthusiast",
+    ];
+
+    let wordIndex = 0;
+    let charIndex = 0;
+
+    const element = document.getElementById("header");
+    function typeWriter() {
+      if (charIndex < words[wordIndex].length) {
+        element.innerHTML += words[wordIndex].charAt(charIndex);
+        charIndex++;
+        setTimeout(typeWriter, speed);
+      } else {
+        setTimeout(eraseText, 2500);
+      }
+    }
+
+    function eraseText() {
+      if (charIndex > 0) {
+        element.innerHTML = words[wordIndex].substring(0, charIndex - 1);
+        charIndex--;
+        setTimeout(eraseText, 40);
+      } else {
+        wordIndex++;
+        if (wordIndex >= words.length) wordIndex = 0;
+        setTimeout(typeWriter, 200);
+      }
+    }
+
+    typeWriter();
+  </script>
+  <script>
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    async function showMenu() {
+      const elem = document.getElementById("downCV");
+      const menu = document.getElementById("menu");
+
+      const isMenuOpen = elem.classList.contains("hidden");
+
+      if (isMenuOpen) {
+        menu.classList.add("hidden");
+        elem.classList.remove("hidden");
+      } else {
+        elem.classList.add("hidden");
+        menu.classList.remove("hidden");
+      }
+
+      rotateChange();
+    }
+
+    function rotateChange() {
+      const icon = document.getElementById("arrow-right");
+      if (icon.getAttribute("data-lucide") === "menu") {
+        icon.setAttribute("data-lucide", "x");
+      } else {
+        icon.setAttribute("data-lucide", "menu");
+      }
       lucide.createIcons();
-    </script>
-    <script>
-      const speed = 20;
-      const words = [
-        "Tirtanusa",
-        "a Developer",
-        "an Engineer",
-        "an Enthusiast",
-      ];
+    }
 
-      let wordIndex = 0;
-      let charIndex = 0;
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({
+        behavior: "smooth",
+      });
+    }
+  </script>
+</body>
 
-      const element = document.getElementById("header");
-      function typeWriter() {
-        if (charIndex < words[wordIndex].length) {
-          element.innerHTML += words[wordIndex].charAt(charIndex);
-          charIndex++;
-          setTimeout(typeWriter, speed);
-        } else {
-          setTimeout(eraseText, 2500);
-        }
-      }
-
-      function eraseText() {
-        if (charIndex > 0) {
-          element.innerHTML = words[wordIndex].substring(0, charIndex - 1);
-          charIndex--;
-          setTimeout(eraseText, 40);
-        } else {
-          wordIndex++;
-          if (wordIndex >= words.length) wordIndex = 0;
-          setTimeout(typeWriter, 200);
-        }
-      }
-
-      typeWriter();
-    </script>
-    <script>
-      function sleep(ms) {
-        return new Promise((resolve) => setTimeout(resolve, ms));
-      }
-
-      async function showMenu() {
-        const elem = document.getElementById("downCV");
-        const arrow = document.getElementById("more");
-        const isInvis = elem.classList.contains("invisible");
-        const menu = document.getElementById("menu");
-
-        if (isInvis) {
-          arrow.classList.remove("md:-translate-x-35", "-translate-x-31");
-          arrow.classList.add("translate-x-33", "md:translate-x-53");
-          menu.classList.add("invisible");
-          await sleep(300);
-          elem.classList.remove("invisible");
-        } else {
-          arrow.classList.remove("translate-x-33", "md:translate-x-53");
-          arrow.classList.add("md:-translate-x-35", "-translate-x-31");
-          elem.classList.add("invisible");
-          menu.classList.remove("invisible");
-        }
-
-        rotateChange();
-      }
-
-      function rotateChange() {
-        const icon = document.getElementById("arrow-right");
-        if (icon.getAttribute("data-lucide") === "menu") {
-          icon.setAttribute("data-lucide", "x");
-        } else {
-          icon.setAttribute("data-lucide", "menu");
-        }
-        lucide.createIcons();
-      }
-
-      function scrollToSection(id) {
-        document.getElementById(id).scrollIntoView({
-          behavior: "smooth",
-        });
-      }
-    </script>
-  </body>
 </html>
