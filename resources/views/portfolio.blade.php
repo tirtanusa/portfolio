@@ -70,6 +70,12 @@
               </i>
             </label>
 
+            <label class="cursor-pointer p-1 flex items-center justify-center" title="GitHub & Chess Stats">
+              <input type="radio" name="menu" class="peer hidden" onclick="scrollToSection('activity-stats')" />
+              <i data-lucide="flame" class="w-5 h-5 text-gray-500 peer-checked:text-accents hover:text-accents transition">
+              </i>
+            </label>
+
             <label class="cursor-pointer p-1 flex items-center justify-center" title="Experience">
               <input type="radio" name="menu" class="peer hidden" onclick="scrollToSection('experience')" />
               <i data-lucide="history" class="w-5 h-5 text-gray-500 peer-checked:text-accents hover:text-accents transition">
@@ -98,12 +104,6 @@
             <label class="cursor-pointer p-1 flex items-center justify-center" title="Training & Certification">
               <input type="radio" name="menu" class="peer hidden" onclick="scrollToSection('training')" />
               <i data-lucide="award" class="w-5 h-5 text-gray-500 peer-checked:text-accents hover:text-accents transition">
-              </i>
-            </label>
-
-            <label class="cursor-pointer p-1 flex items-center justify-center" title="GitHub & Chess Stats">
-              <input type="radio" name="menu" class="peer hidden" onclick="scrollToSection('activity-stats')" />
-              <i data-lucide="flame" class="w-5 h-5 text-gray-500 peer-checked:text-accents hover:text-accents transition">
               </i>
             </label>
           </div>
@@ -166,6 +166,11 @@
     <p class="text-white mx-1 sm:mx-3 my-4 leading-relaxed">
       {{ $profile['bio'] }}
     </p>
+
+    @include('partials.activity-stats', [
+        'githubStats' => $githubStats,
+        'chessStats' => $chessStats,
+    ])
 
     <!-- Experience -->
     <div class="flex nav-badge gap-2 scroll-mt-6" id="experience">
@@ -330,11 +335,6 @@
         <p class="text-sm text-gray-300 mx-1 sm:mx-3 mt-1">{{ $training['provider'] }}</p>
       </div>
     @endforeach
-
-    @include('partials.activity-stats', [
-        'githubStats' => $githubStats,
-        'chessStats' => $chessStats,
-    ])
   </div>
 
   <script>
