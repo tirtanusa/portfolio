@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../storage/framework/views/*.php";
+@source "../views/**/*.blade.php";
+@source "../js/**/*.js";
+
+@theme {
+  --color-primary: #0f0f0f;
+  --color-secondary: #242323;
+  --color-accents: #00df50;
+
+  --font-contentFont: "Ubuntu Mono", monospace;
+  --font-headerFont: "Monda", sans-serif;
+}
+
+@layer components {
+  .social-badge {
+    @apply bg-secondary rounded-full w-fit p-2.5 sm:p-3 hover:bg-accents transition-colors duration-200;
+  }
+  .nav-badge {
+    @apply text-accents bg-secondary rounded-full px-3 py-1 items-center w-fit justify-center my-5;
+  }
+  .skill-badge {
+    @apply bg-secondary rounded-full text-white w-fit text-xs px-3 py-1 align-middle text-center cursor-pointer border-2 border-transparent hover:border-white transition-colors duration-150;
+  }
+  .projects-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 223, 80, 0.45) #242323;
+  }
+  .projects-scrollbar::-webkit-scrollbar {
+    height: 6px;
+  }
+  .projects-scrollbar::-webkit-scrollbar-track {
+    background: #242323;
+    border-radius: 9999px;
+  }
+  .projects-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(0, 223, 80, 0.45);
+    border-radius: 9999px;
+  }
+  .projects-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #00df50;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    overflow-x: clip;
+  }
+  h1 {
+    @apply text-xl sm:text-2xl lg:text-3xl font-bold font-headerFont;
+  }
+  h3 {
+    @apply text-lg sm:text-xl lg:text-2xl font-bold font-headerFont;
+  }
+  p {
+    @apply text-sm font-light font-contentFont;
+  }
+}
